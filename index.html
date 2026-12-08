@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HEIC 추출기</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<style>
+  :root {
+    --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73;
+    --line: #d9d6cf; --accent: #2f6fed; --ok: #1f8a4c; --err: #c4302b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #161618; --card: #1f1f22; --text: #f2f2f4; --muted: #9a9aa0;
+      --line: #3a3a40; --accent: #5b8cff; --ok: #4cc27f; --err: #ff6b63;
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 15px/1.55 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  }
+  main { max-width: 640px; margin: 0 auto; padding: 40px 16px 48px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .sub { color: var(--muted); margin: 0 0 20px; }
+  #drop {
+    background: var(--card); border: 2px dashed var(--line); border-radius: 16px;
+    padding: 56px 20px; text-align: center; cursor: pointer; transition: border-color .15s, transform .15s;
+  }
+  #drop.over { border-color: var(--accent); transform: scale(1.01); }
+  #drop.busy { cursor: progress; }
+  #drop .big { font-size: 40px; line-height: 1; margin-bottom: 12px; }
+  #drop .title { font-size: 17px; font-weight: 600; }
+  #drop .hint { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .bar { height: 8px; background: var(--line); border-radius: 99px; overflow: hidden; margin: 20px 0 8px; }
+  .bar > div { height: 100%; width: 0; background: var(--accent); transition: width .1s; }
+  #status { font-size: 14px; min-height: 1.5em; }
+  #status.ok { color: var(--ok); } #status.err { color: var(--err); }
+  #log { font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--muted); max-height: 160px; overflow: auto; margin-top: 8px; white-space: pre-wrap; word-break: break-all; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 24px; }
+  .note li { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>HEIC 추출기</h1>
+  <p class="sub">라이브포토 zip에서 HEIC 사진만 꺼내요. 사진은 내 컴퓨터 밖으로 나가지 않아요.</p>
+
+  <div id="drop" tabindex="0">
+    <div class="big">📂</div>
+    <div class="title">zip이 든 폴더를 여기로 끌어다 놓기</div>
+    <div class="hint">그 폴더 안에 <b>HEIC만</b> 폴더가 생기고 사진이 자동으로 저장돼요 · 클릭해서 고를 수도 있어요</div>
+  </div>
+  <input type="file" id="fileInput" accept=".zip" multiple hidden>
+
+  <div class="bar"><div id="prog"></div></div>
+  <div id="status">대기 중</div>
+  <div id="log"></div>
+
+  <ul class="note">
+    <li>크롬이나 엣지에서 열어주세요.</li>
+    <li>폴더를 놓으면 처음에 "변경사항 저장 허용" 창이 떠요. 허용을 눌러야 HEIC만 폴더를 만들 수 있어요.</li>
+    <li>이미 꺼낸 사진은 건너뛰어서 같은 폴더를 여러 번 놓아도 괜찮아요.</li>
+    <li>폴더 대신 zip 파일만 놓으면 결과를 <b>HEIC만.zip</b> 하나로 내려받아요.</li>
+  </ul>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const drop = $('drop'), prog = $('prog'), status = $('status'), log = $('log');
+const isZip = (name) => /\.zip$/i.test(name);
+const isHeic = (name) => /\.heic$/i.test(name) && !name.startsWith('__MACOSX');
+const baseName = (p) => p.split('/').pop();
+const hasFS = 'showDirectoryPicker' in window;
+let busy = false;
+
+function setStatus(msg, cls = '') { status.textContent = msg; status.className = cls; }
+function addLog(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; }
+function setProgress(done, total) { prog.style.width = total ? (done / total * 100) + '%' : '0'; }
+function lock(on) { busy = on; drop.classList.toggle('busy', on); }
+
+async function ensureWrite(handle) {
+  const opts = { mode: 'readwrite' };
+  if ((await handle.queryPermission(opts)) === 'granted') return true;
+  return (await handle.requestPermission(opts)) === 'granted';
+}
+
+// 폴더 → 폴더/HEIC만 에 바로 저장
+async function processFolder(dir) {
+  lock(true); log.textContent = ''; setProgress(0, 0);
+  try {
+    if (!(await ensureWrite(dir))) { setStatus('저장 권한이 없어서 멈췄어요. 다시 놓고 "허용"을 눌러주세요.', 'err'); return; }
+    const zips = [];
+    for await (const [name, h] of dir.entries()) {
+      if (h.kind === 'file' && isZip(name)) zips.push(h);
+    }
+    if (!zips.length) { setStatus(`"${dir.name}" 폴더에 zip 파일이 없어요.`, 'err'); return; }
+    const out = await dir.getDirectoryHandle('HEIC만', { create: true });
+    let saved = 0, skipped = 0, failed = 0;
+    for (let i = 0; i < zips.length; i++) {
+      setStatus(`처리 중… ${i + 1} / ${zips.length}`);
+      try {
+        const zip = await JSZip.loadAsync(await zips[i].getFile());
+        for (const entry of Object.values(zip.files)) {
+          if (entry.dir || !isHeic(entry.name)) continue;
+          const name = baseName(entry.name);
+          try { await out.getFileHandle(name); skipped++; continue; } catch {}
+          const fh = await out.getFileHandle(name, { create: true });
+          const w = await fh.createWritable();
+          await w.write(await entry.async('blob'));
+          await w.close();
+          saved++;
+        }
+      } catch (e) {
+        failed++; addLog(`실패: ${zips[i].name} (${e.message})`);
+      }
+      setProgress(i + 1, zips.length);
+    }
+    setStatus(`완료! 새로 저장 ${saved}장, 건너뜀 ${skipped}장${failed ? `, 실패 ${failed}개` : ''} → "${dir.name}/HEIC만"`, failed ? 'err' : 'ok');
+  } catch (e) {
+    setStatus('오류: ' + e.message, 'err');
+  } finally { lock(false); }
+}
+
+// zip 파일들 → HEIC만.zip 다운로드
+async function processFiles(files) {
+  files = [...files].filter(f => isZip(f.name));
+  if (!files.length) { setStatus('zip 파일이나 zip이 든 폴더를 놓아주세요.', 'err'); return; }
+  lock(true); log.textContent = ''; setProgress(0, 0);
+  try {
+    const result = new JSZip();
+    const used = new Set();
+    let count = 0, failed = 0;
+    for (let i = 0; i < files.length; i++) {
+      setStatus(`처리 중… ${i + 1} / ${files.length}`);
+      try {
+        const zip = await JSZip.loadAsync(files[i]);
+        for (const entry of Object.values(zip.files)) {
+          if (entry.dir || !isHeic(entry.name)) continue;
+          const name = baseName(entry.name);
+          if (used.has(name)) continue;
+          used.add(name);
+          result.file(name, await entry.async('blob'));
+          count++;
+        }
+      } catch (e) {
+        failed++; addLog(`실패: ${files[i].name} (${e.message})`);
+      }
+      setProgress(i + 1, files.length);
+    }
+    if (!count) { setStatus('HEIC 파일을 찾지 못했어요.', 'err'); return; }
+    setStatus(`압축 중… (${count}장)`);
+    const blob = await result.generateAsync({ type: 'blob', compression: 'STORE' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'HEIC만.zip';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+    setStatus(`완료! ${count}장을 HEIC만.zip으로 내려받았어요${failed ? ` (실패 ${failed}개)` : ''}.`, failed ? 'err' : 'ok');
+  } catch (e) {
+    setStatus('오류: ' + e.message, 'err');
+  } finally { lock(false); }
+}
+
+// 드래그 앤 드롭
+['dragenter', 'dragover'].forEach(t => window.addEventListener(t, (e) => { e.preventDefault(); drop.classList.add('over'); }));
+['dragleave', 'drop'].forEach(t => window.addEventListener(t, (e) => { e.preventDefault(); if (t === 'drop' || e.target === document.documentElement) drop.classList.remove('over'); }));
+window.addEventListener('drop', async (e) => {
+  drop.classList.remove('over');
+  if (busy) return;
+  const items = [...e.dataTransfer.items].filter(it => it.kind === 'file');
+  const files = [...e.dataTransfer.files];
+  // 핸들은 drop 이벤트 안에서 동기적으로 요청해야 함
+  const handlePromises = hasFS && items[0]?.getAsFileSystemHandle ? items.map(it => it.getAsFileSystemHandle()) : [];
+  if (handlePromises.length) {
+    const handles = (await Promise.all(handlePromises)).filter(Boolean);
+    const dir = handles.find(h => h.kind === 'directory');
+    if (dir) {
+      if (handles.filter(h => h.kind === 'directory').length > 1) addLog('폴더를 여러 개 놓으면 첫 번째 폴더만 처리해요.');
+      return processFolder(dir);
+    }
+  }
+  processFiles(files);
+});
+
+// 클릭해서 고르기
+drop.addEventListener('click', async () => {
+  if (busy) return;
+  if (hasFS) {
+    try { return processFolder(await window.showDirectoryPicker({ mode: 'readwrite' })); }
+    catch { return; }
+  }
+  $('fileInput').click();
+});
+drop.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); drop.click(); } });
+$('fileInput').addEventListener('change', (e) => { if (!busy) processFiles(e.target.files); e.target.value = ''; });
+</script>
+</body>
+</html>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HEIC 추출기 – 라이브포토 zip에서 HEIC 사진만 한 번에 꺼내기</title>
-<meta name="description" content="아이폰 라이브포토 zip(.livephoto.zip)에서 HEIC 사진만 골라 한 번에 추출하는 무료 웹 도구. 폴더를 끌어다 놓으면 HEIC만 폴더가 자동으로 만들어지고, 사진은 서버에 올라가지 않아요.">
-<meta name="keywords" content="HEIC 추출, 라이브포토 zip, livephoto zip, 아이폰 사진 정리, HEIC 압축 풀기, 라이브포토 사진만, MOV 제외, 구글포토 라이브포토">
+<title>HEIC 추출기·JPG 변환기 – 라이브포토 zip 풀기, HEIC를 JPG로 무료 변환</title>
+<meta name="description" content="라이브포토 zip(.livephoto.zip)에서 HEIC 사진만 한 번에 꺼내고, HEIC를 JPG로 무료 변환하는 웹 도구. 폴더를 끌어다 놓기만 하면 돼요. 설치 없이, 사진은 서버에 올라가지 않아요.">
+<meta name="keywords" content="HEIC 변환기, HEIC JPG 변환, HEIC 추출기, 라이브포토 zip 풀기, livephoto zip, 구글포토 라이브포토, 아이폰 사진 JPG 변환, HEIC 일괄 변환, HEIC 압축 풀기, MOV 제외">
 <meta name="robots" content="index, follow">
 <meta name="google-site-verification" content="x5brbEBJ4yBm59kfEQtFkIRJ4Nlqdjktp9A0Hds7Wak">
 <meta name="theme-color" content="#2f6fed">
@@ -14,16 +14,16 @@
 
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:site_name" content="HEIC 추출기">
-<meta property="og:title" content="HEIC 추출기 – 라이브포토 zip에서 HEIC 사진만 한 번에">
-<meta property="og:description" content="폴더를 끌어다 놓으면 라이브포토 zip 속 HEIC 사진만 자동으로 모아줘요. 설치 없이, 사진 업로드 없이.">
+<meta property="og:site_name" content="HEIC 추출기·변환기">
+<meta property="og:title" content="HEIC 추출기·JPG 변환기 – 라이브포토 zip 풀기부터 JPG 변환까지">
+<meta property="og:description" content="폴더를 끌어다 놓으면 라이브포토 zip 속 HEIC 사진만 모으거나 JPG로 일괄 변환해요. 설치 없이, 업로드 없이.">
 <meta property="og:url" content="https://heic-extractor.vercel.app/">
 <meta property="og:image" content="https://heic-extractor.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="HEIC 추출기 – 라이브포토 zip에서 HEIC 사진만 한 번에">
-<meta name="twitter:description" content="폴더를 끌어다 놓으면 라이브포토 zip 속 HEIC 사진만 자동으로 모아줘요.">
+<meta name="twitter:title" content="HEIC 추출기·JPG 변환기">
+<meta name="twitter:description" content="라이브포토 zip에서 HEIC만 꺼내거나 JPG로 일괄 변환. 설치·업로드 없이 무료.">
 <meta name="twitter:image" content="https://heic-extractor.vercel.app/og.png">
 
 <script type="application/ld+json">
@@ -32,26 +32,32 @@
   "@graph": [
     {
       "@type": "WebApplication",
-      "name": "HEIC 추출기",
+      "name": "HEIC 추출기·JPG 변환기",
+      "alternateName": ["HEIC 변환기", "HEIC 추출기", "라이브포토 zip 풀기"],
       "url": "https://heic-extractor.vercel.app/",
-      "description": "아이폰 라이브포토 zip에서 HEIC 사진만 골라 한 번에 추출하는 무료 웹 도구",
+      "description": "라이브포토 zip에서 HEIC 사진만 추출하고, HEIC를 JPG로 일괄 변환하는 무료 웹 도구",
       "applicationCategory": "MultimediaApplication",
       "operatingSystem": "Chrome, Edge",
       "inLanguage": "ko",
       "isAccessibleForFree": true,
+      "featureList": ["라이브포토 zip에서 HEIC만 추출", "HEIC를 JPG로 일괄 변환", "폴더째 드래그 앤 드롭", "MOV 영상 자동 제외", "사진 업로드 없음"],
       "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
     },
     {
       "@type": "FAQPage",
       "mainEntity": [
         { "@type": "Question", "name": "라이브포토 zip에서 HEIC만 꺼내려면 어떻게 하나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "zip 파일들이 든 폴더를 이 페이지에 끌어다 놓으면, 그 폴더 안에 HEIC만 폴더가 생기고 HEIC 사진만 저장돼요. MOV 영상은 제외돼요." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "저장 형식을 'HEIC 그대로'로 두고 zip 파일들이 든 폴더를 끌어다 놓으면, 그 폴더 안에 HEIC만 폴더가 생기고 HEIC 사진만 저장돼요. MOV 영상은 제외돼요." } },
+        { "@type": "Question", "name": "HEIC를 JPG로 변환할 수 있나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 저장 형식을 'JPG로 변환'으로 바꾸고 HEIC 사진이나 라이브포토 zip이 든 폴더를 놓으면 JPG변환 폴더에 JPG로 저장돼요. HEIC 파일만 골라 놓아도 돼요." } },
+        { "@type": "Question", "name": "JPG로 변환하면 촬영 날짜가 유지되나요?",
+          "acceptedAnswer": { "@type": "Answer", "text": "변환한 JPG에는 촬영 날짜나 위치 같은 사진 정보(EXIF)가 남지 않아요. 원본 정보가 중요하면 HEIC 그대로 보관하는 것을 추천해요." } },
         { "@type": "Question", "name": "사진이 서버로 업로드되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 모든 처리는 내 브라우저 안에서 이뤄지고 사진은 어디에도 업로드되지 않아요." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "아니요. 추출과 변환 모두 내 브라우저 안에서 이뤄지고 사진은 어디에도 업로드되지 않아요." } },
         { "@type": "Question", "name": "어떤 브라우저에서 쓸 수 있나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "폴더 자동 저장은 크롬과 엣지에서 지원돼요. 다른 브라우저에서는 zip 파일을 놓으면 HEIC만.zip으로 내려받을 수 있어요." } },
+          "acceptedAnswer": { "@type": "Answer", "text": "폴더 자동 저장은 크롬과 엣지에서 지원돼요. 다른 브라우저에서는 파일을 놓으면 결과를 zip 하나로 내려받을 수 있어요." } },
         { "@type": "Question", "name": "같은 폴더를 여러 번 넣어도 되나요?",
-          "acceptedAnswer": { "@type": "Answer", "text": "네. 이미 꺼낸 사진은 건너뛰기 때문에 중복으로 저장되지 않아요." } }
+          "acceptedAnswer": { "@type": "Answer", "text": "네. 이미 저장된 사진은 건너뛰기 때문에 중복으로 저장되지 않아요." } }
       ]
     }
   ]
@@ -61,12 +67,12 @@
 <style>
   :root {
     --bg: #f6f5f2; --card: #ffffff; --text: #1d1d1f; --muted: #6e6e73;
-    --line: #d9d6cf; --accent: #2f6fed; --ok: #1f8a4c; --err: #c4302b;
+    --line: #d9d6cf; --accent: #2f6fed; --accent-soft: #e6eefe; --ok: #1f8a4c; --err: #c4302b;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #161618; --card: #1f1f22; --text: #f2f2f4; --muted: #9a9aa0;
-      --line: #3a3a40; --accent: #5b8cff; --ok: #4cc27f; --err: #ff6b63;
+      --line: #3a3a40; --accent: #5b8cff; --accent-soft: #23304d; --ok: #4cc27f; --err: #ff6b63;
     }
   }
   * { box-sizing: border-box; }
@@ -78,9 +84,19 @@
   main { max-width: 640px; margin: 0 auto; padding: 40px 16px 48px; }
   h1 { font-size: 22px; margin: 0 0 4px; }
   .sub { color: var(--muted); margin: 0 0 20px; }
+  .mode { display: flex; gap: 8px; margin-bottom: 12px; }
+  .mode label {
+    flex: 1; display: flex; flex-direction: column; gap: 2px; cursor: pointer;
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px;
+  }
+  .mode input { position: absolute; opacity: 0; pointer-events: none; }
+  .mode label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .mode label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .mode b { font-size: 15px; }
+  .mode span { font-size: 13px; color: var(--muted); }
   #drop {
     background: var(--card); border: 2px dashed var(--line); border-radius: 16px;
-    padding: 56px 20px; text-align: center; cursor: pointer; transition: border-color .15s, transform .15s;
+    padding: 48px 20px; text-align: center; cursor: pointer; transition: border-color .15s, transform .15s;
   }
   #drop.over { border-color: var(--accent); transform: scale(1.01); }
   #drop.busy { cursor: progress; }
@@ -92,7 +108,7 @@
   #status { font-size: 14px; min-height: 1.5em; }
   #status.ok { color: var(--ok); } #status.err { color: var(--err); }
   #log { font: 12px/1.5 ui-monospace, Menlo, monospace; color: var(--muted); max-height: 160px; overflow: auto; margin-top: 8px; white-space: pre-wrap; word-break: break-all; }
-  .note { font-size: 13px; color: var(--muted); margin-top: 24px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 24px; padding-left: 18px; }
   .note li { margin-bottom: 4px; }
   .faq { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 8px; }
   .faq h2 { font-size: 17px; margin: 24px 0 10px; }
@@ -107,15 +123,20 @@
 </head>
 <body>
 <main>
-  <h1>HEIC 추출기</h1>
-  <p class="sub">라이브포토 zip에서 HEIC 사진만 꺼내요. 사진은 내 컴퓨터 밖으로 나가지 않아요.</p>
+  <h1>HEIC 추출기 · JPG 변환기</h1>
+  <p class="sub">라이브포토 zip에서 HEIC 사진만 꺼내거나, HEIC를 JPG로 한 번에 변환해요. 사진은 내 컴퓨터 밖으로 나가지 않아요.</p>
+
+  <div class="mode" role="radiogroup" aria-label="저장 형식">
+    <label><input type="radio" name="mode" value="heic" checked><b>HEIC 그대로</b><span>zip에서 사진만 꺼내기 · 화질·정보 그대로</span></label>
+    <label><input type="radio" name="mode" value="jpg"><b>JPG로 변환</b><span>어디서나 열리는 JPG로 바꾸기</span></label>
+  </div>
 
   <div id="drop" tabindex="0">
     <div class="big">📂</div>
-    <div class="title">zip이 든 폴더를 여기로 끌어다 놓기</div>
-    <div class="hint">그 폴더 안에 <b>HEIC만</b> 폴더가 생기고 사진이 자동으로 저장돼요 · 클릭해서 고를 수도 있어요</div>
+    <div class="title" id="dropTitle">폴더나 파일을 여기로 끌어다 놓기</div>
+    <div class="hint" id="dropHint"></div>
   </div>
-  <input type="file" id="fileInput" accept=".zip" multiple hidden>
+  <input type="file" id="fileInput" accept=".zip,.heic,.HEIC" multiple hidden>
 
   <div class="bar"><div id="prog"></div></div>
   <div id="status">대기 중</div>
@@ -123,28 +144,33 @@
 
   <ul class="note">
     <li>크롬이나 엣지에서 열어주세요.</li>
-    <li>폴더를 놓으면 처음에 "변경사항 저장 허용" 창이 떠요. 허용을 눌러야 HEIC만 폴더를 만들 수 있어요.</li>
-    <li>이미 꺼낸 사진은 건너뛰어서 같은 폴더를 여러 번 놓아도 괜찮아요.</li>
-    <li>폴더 대신 zip 파일만 놓으면 결과를 <b>HEIC만.zip</b> 하나로 내려받아요.</li>
+    <li>폴더를 놓으면 처음에 "변경사항 저장 허용" 창이 떠요. 허용을 눌러야 결과 폴더를 만들 수 있어요.</li>
+    <li>이미 저장된 사진은 건너뛰어서 같은 폴더를 여러 번 놓아도 괜찮아요.</li>
+    <li>폴더 대신 파일만 놓으면 결과를 zip 하나로 내려받아요.</li>
+    <li>JPG로 변환하면 촬영 날짜·위치 같은 사진 정보는 남지 않아요.</li>
   </ul>
 
   <section class="faq" aria-labelledby="howto">
     <h2 id="howto">사용 방법</h2>
     <ol>
-      <li>구글 포토 등에서 내려받은 <b>.livephoto.zip</b> 파일들을 한 폴더에 모아요.</li>
-      <li>그 폴더를 위 영역에 끌어다 놓고, 저장 허용 창에서 <b>허용</b>을 눌러요.</li>
-      <li>폴더 안에 <b>HEIC만</b> 폴더가 생기고 HEIC 사진만 모여요. MOV 영상은 빠져요.</li>
+      <li>저장 형식을 골라요. zip에서 사진만 꺼내려면 <b>HEIC 그대로</b>, JPG가 필요하면 <b>JPG로 변환</b>.</li>
+      <li>구글 포토 등에서 내려받은 <b>.livephoto.zip</b> 파일이나 <b>HEIC</b> 사진이 든 폴더를 위 영역에 끌어다 놓아요.</li>
+      <li>저장 허용 창에서 <b>허용</b>을 누르면 폴더 안에 <b>HEIC만</b> 또는 <b>JPG변환</b> 폴더가 생겨요. MOV 영상은 빠져요.</li>
     </ol>
 
     <h2>자주 묻는 질문</h2>
     <details><summary>라이브포토 zip에서 HEIC만 꺼내려면 어떻게 하나요?</summary>
-      <p>zip 파일들이 든 폴더를 이 페이지에 끌어다 놓으면, 그 폴더 안에 HEIC만 폴더가 생기고 HEIC 사진만 저장돼요. MOV 영상은 제외돼요.</p></details>
+      <p>저장 형식을 'HEIC 그대로'로 두고 zip 파일들이 든 폴더를 끌어다 놓으면, 그 폴더 안에 HEIC만 폴더가 생기고 HEIC 사진만 저장돼요. MOV 영상은 제외돼요.</p></details>
+    <details><summary>HEIC를 JPG로 변환할 수 있나요?</summary>
+      <p>네. 저장 형식을 'JPG로 변환'으로 바꾸고 HEIC 사진이나 라이브포토 zip이 든 폴더를 놓으면 JPG변환 폴더에 JPG로 저장돼요. HEIC 파일만 골라 놓아도 돼요.</p></details>
+    <details><summary>JPG로 변환하면 촬영 날짜가 유지되나요?</summary>
+      <p>변환한 JPG에는 촬영 날짜나 위치 같은 사진 정보(EXIF)가 남지 않아요. 원본 정보가 중요하면 HEIC 그대로 보관하는 것을 추천해요.</p></details>
     <details><summary>사진이 서버로 업로드되나요?</summary>
-      <p>아니요. 모든 처리는 내 브라우저 안에서 이뤄지고 사진은 어디에도 업로드되지 않아요.</p></details>
+      <p>아니요. 추출과 변환 모두 내 브라우저 안에서 이뤄지고 사진은 어디에도 업로드되지 않아요.</p></details>
     <details><summary>어떤 브라우저에서 쓸 수 있나요?</summary>
-      <p>폴더 자동 저장은 크롬과 엣지에서 지원돼요. 다른 브라우저에서는 zip 파일을 놓으면 HEIC만.zip으로 내려받을 수 있어요.</p></details>
+      <p>폴더 자동 저장은 크롬과 엣지에서 지원돼요. 다른 브라우저에서는 파일을 놓으면 결과를 zip 하나로 내려받을 수 있어요.</p></details>
     <details><summary>같은 폴더를 여러 번 넣어도 되나요?</summary>
-      <p>네. 이미 꺼낸 사진은 건너뛰기 때문에 중복으로 저장되지 않아요.</p></details>
+      <p>네. 이미 저장된 사진은 건너뛰기 때문에 중복으로 저장되지 않아요.</p></details>
   </section>
 </main>
 <footer><a href="https://github.com/seokachu/heic-extractor">GitHub</a></footer>
@@ -153,15 +179,66 @@
 const $ = (id) => document.getElementById(id);
 const drop = $('drop'), prog = $('prog'), status = $('status'), log = $('log');
 const isZip = (name) => /\.zip$/i.test(name);
-const isHeic = (name) => /\.heic$/i.test(name) && !name.startsWith('__MACOSX');
+const isHeic = (name) => /\.heic$/i.test(name) && !name.startsWith('__MACOSX') && !baseName(name).startsWith('._');
 const baseName = (p) => p.split('/').pop();
 const hasFS = 'showDirectoryPicker' in window;
+const HEIC2ANY_URL = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
 let busy = false;
+
+const mode = () => document.querySelector('input[name="mode"]:checked').value;
+const outFolderName = () => mode() === 'jpg' ? 'JPG변환' : 'HEIC만';
+const outZipName = () => outFolderName() + '.zip';
+const outName = (name) => mode() === 'jpg' ? name.replace(/\.heic$/i, '.jpg') : name;
+
+function updateHint() {
+  $('dropHint').innerHTML = mode() === 'jpg'
+    ? `라이브포토 zip이나 HEIC 사진이 든 폴더를 놓으면 그 안에 <b>JPG변환</b> 폴더가 생겨요 · 클릭해서 고를 수도 있어요`
+    : `zip이 든 폴더를 놓으면 그 안에 <b>HEIC만</b> 폴더가 생기고 사진이 자동으로 저장돼요 · 클릭해서 고를 수도 있어요`;
+}
+document.querySelectorAll('input[name="mode"]').forEach(r => r.addEventListener('change', updateHint));
+updateHint();
 
 function setStatus(msg, cls = '') { status.textContent = msg; status.className = cls; }
 function addLog(msg) { log.textContent += msg + '\n'; log.scrollTop = log.scrollHeight; }
 function setProgress(done, total) { prog.style.width = total ? (done / total * 100) + '%' : '0'; }
-function lock(on) { busy = on; drop.classList.toggle('busy', on); }
+function lock(on) {
+  busy = on; drop.classList.toggle('busy', on);
+  document.querySelectorAll('input[name="mode"]').forEach(r => r.disabled = on);
+}
+
+let heic2anyPromise;
+function loadHeic2any() {
+  if (window.heic2any) return Promise.resolve(window.heic2any);
+  return heic2anyPromise ||= new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = HEIC2ANY_URL;
+    s.onload = () => resolve(window.heic2any);
+    s.onerror = () => { heic2anyPromise = null; reject(new Error('변환 도구를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.')); };
+    document.head.appendChild(s);
+  });
+}
+
+// HEIC Blob → 저장할 Blob (모드에 따라 그대로 또는 JPG)
+async function toOutput(blob) {
+  if (mode() !== 'jpg') return blob;
+  const heic2any = await loadHeic2any();
+  const out = await heic2any({ blob, toType: 'image/jpeg', quality: 0.92 });
+  return Array.isArray(out) ? out[0] : out;
+}
+
+// 소스 목록: zip이면 안의 HEIC들, HEIC 파일이면 (JPG 모드에서만) 그 자체
+async function* heicEntries(file) {
+  if (isZip(file.name)) {
+    const zip = await JSZip.loadAsync(file);
+    for (const entry of Object.values(zip.files)) {
+      if (entry.dir || !isHeic(entry.name)) continue;
+      yield { name: baseName(entry.name), blob: () => entry.async('blob') };
+    }
+  } else if (isHeic(file.name) && mode() === 'jpg') {
+    yield { name: file.name, blob: async () => file };
+  }
+}
+const isSource = (name) => isZip(name) || (mode() === 'jpg' && isHeic(name));
 
 async function ensureWrite(handle) {
   const opts = { mode: 'readwrite' };
@@ -169,80 +246,93 @@ async function ensureWrite(handle) {
   return (await handle.requestPermission(opts)) === 'granted';
 }
 
-// 폴더 → 폴더/HEIC만 에 바로 저장
+// 폴더 → 폴더/HEIC만 또는 폴더/JPG변환 에 바로 저장
 async function processFolder(dir) {
   lock(true); log.textContent = ''; setProgress(0, 0);
   try {
     if (!(await ensureWrite(dir))) { setStatus('저장 권한이 없어서 멈췄어요. 다시 놓고 "허용"을 눌러주세요.', 'err'); return; }
-    const zips = [];
+    const sources = [];
     for await (const [name, h] of dir.entries()) {
-      if (h.kind === 'file' && isZip(name)) zips.push(h);
+      if (h.kind === 'file' && isSource(name)) sources.push(h);
     }
-    if (!zips.length) { setStatus(`"${dir.name}" 폴더에 zip 파일이 없어요.`, 'err'); return; }
-    const out = await dir.getDirectoryHandle('HEIC만', { create: true });
+    if (!sources.length) {
+      setStatus(mode() === 'jpg' ? `"${dir.name}" 폴더에 zip이나 HEIC 파일이 없어요.` : `"${dir.name}" 폴더에 zip 파일이 없어요.`, 'err');
+      return;
+    }
+    if (mode() === 'jpg') { setStatus('변환 도구 불러오는 중…'); await loadHeic2any(); }
+    const out = await dir.getDirectoryHandle(outFolderName(), { create: true });
     let saved = 0, skipped = 0, failed = 0;
-    for (let i = 0; i < zips.length; i++) {
-      setStatus(`처리 중… ${i + 1} / ${zips.length}`);
+    for (let i = 0; i < sources.length; i++) {
+      setStatus(`처리 중… ${i + 1} / ${sources.length}${mode() === 'jpg' ? ' (변환은 한 장에 1~2초 걸려요)' : ''}`);
       try {
-        const zip = await JSZip.loadAsync(await zips[i].getFile());
-        for (const entry of Object.values(zip.files)) {
-          if (entry.dir || !isHeic(entry.name)) continue;
-          const name = baseName(entry.name);
+        for await (const item of heicEntries(await sources[i].getFile())) {
+          const name = outName(item.name);
           try { await out.getFileHandle(name); skipped++; continue; } catch {}
-          const fh = await out.getFileHandle(name, { create: true });
-          const w = await fh.createWritable();
-          await w.write(await entry.async('blob'));
-          await w.close();
-          saved++;
+          try {
+            const data = await toOutput(await item.blob());
+            const fh = await out.getFileHandle(name, { create: true });
+            const w = await fh.createWritable();
+            await w.write(data);
+            await w.close();
+            saved++;
+          } catch (e) {
+            failed++; addLog(`실패: ${item.name} (${e.message || e})`);
+          }
         }
       } catch (e) {
-        failed++; addLog(`실패: ${zips[i].name} (${e.message})`);
+        failed++; addLog(`실패: ${sources[i].name} (${e.message || e})`);
       }
-      setProgress(i + 1, zips.length);
+      setProgress(i + 1, sources.length);
     }
-    setStatus(`완료! 새로 저장 ${saved}장, 건너뜀 ${skipped}장${failed ? `, 실패 ${failed}개` : ''} → "${dir.name}/HEIC만"`, failed ? 'err' : 'ok');
+    setStatus(`완료! 새로 저장 ${saved}장, 건너뜀 ${skipped}장${failed ? `, 실패 ${failed}개` : ''} → "${dir.name}/${outFolderName()}"`, failed ? 'err' : 'ok');
   } catch (e) {
-    setStatus('오류: ' + e.message, 'err');
+    setStatus('오류: ' + (e.message || e), 'err');
   } finally { lock(false); }
 }
 
-// zip 파일들 → HEIC만.zip 다운로드
+// 파일들 → 결과 zip 다운로드
 async function processFiles(files) {
-  files = [...files].filter(f => isZip(f.name));
-  if (!files.length) { setStatus('zip 파일이나 zip이 든 폴더를 놓아주세요.', 'err'); return; }
+  files = [...files].filter(f => isSource(f.name));
+  if (!files.length) {
+    setStatus(mode() === 'jpg' ? 'zip이나 HEIC 파일, 또는 그게 든 폴더를 놓아주세요.' : 'zip 파일이나 zip이 든 폴더를 놓아주세요.', 'err');
+    return;
+  }
   lock(true); log.textContent = ''; setProgress(0, 0);
   try {
+    if (mode() === 'jpg') { setStatus('변환 도구 불러오는 중…'); await loadHeic2any(); }
     const result = new JSZip();
     const used = new Set();
     let count = 0, failed = 0;
     for (let i = 0; i < files.length; i++) {
       setStatus(`처리 중… ${i + 1} / ${files.length}`);
       try {
-        const zip = await JSZip.loadAsync(files[i]);
-        for (const entry of Object.values(zip.files)) {
-          if (entry.dir || !isHeic(entry.name)) continue;
-          const name = baseName(entry.name);
+        for await (const item of heicEntries(files[i])) {
+          const name = outName(item.name);
           if (used.has(name)) continue;
           used.add(name);
-          result.file(name, await entry.async('blob'));
-          count++;
+          try {
+            result.file(name, await toOutput(await item.blob()));
+            count++;
+          } catch (e) {
+            failed++; addLog(`실패: ${item.name} (${e.message || e})`);
+          }
         }
       } catch (e) {
-        failed++; addLog(`실패: ${files[i].name} (${e.message})`);
+        failed++; addLog(`실패: ${files[i].name} (${e.message || e})`);
       }
       setProgress(i + 1, files.length);
     }
-    if (!count) { setStatus('HEIC 파일을 찾지 못했어요.', 'err'); return; }
+    if (!count) { setStatus('HEIC 사진을 찾지 못했어요.', 'err'); return; }
     setStatus(`압축 중… (${count}장)`);
     const blob = await result.generateAsync({ type: 'blob', compression: 'STORE' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'HEIC만.zip';
+    a.download = outZipName();
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 60000);
-    setStatus(`완료! ${count}장을 HEIC만.zip으로 내려받았어요${failed ? ` (실패 ${failed}개)` : ''}.`, failed ? 'err' : 'ok');
+    setStatus(`완료! ${count}장을 ${outZipName()}으로 내려받았어요${failed ? ` (실패 ${failed}개)` : ''}.`, failed ? 'err' : 'ok');
   } catch (e) {
-    setStatus('오류: ' + e.message, 'err');
+    setStatus('오류: ' + (e.message || e), 'err');
   } finally { lock(false); }
 }
 
@@ -258,10 +348,10 @@ window.addEventListener('drop', async (e) => {
   const handlePromises = hasFS && items[0]?.getAsFileSystemHandle ? items.map(it => it.getAsFileSystemHandle()) : [];
   if (handlePromises.length) {
     const handles = (await Promise.all(handlePromises)).filter(Boolean);
-    const dir = handles.find(h => h.kind === 'directory');
-    if (dir) {
-      if (handles.filter(h => h.kind === 'directory').length > 1) addLog('폴더를 여러 개 놓으면 첫 번째 폴더만 처리해요.');
-      return processFolder(dir);
+    const dirs = handles.filter(h => h.kind === 'directory');
+    if (dirs.length) {
+      if (dirs.length > 1) addLog('폴더를 여러 개 놓으면 첫 번째 폴더만 처리해요.');
+      return processFolder(dirs[0]);
     }
   }
   processFiles(files);
